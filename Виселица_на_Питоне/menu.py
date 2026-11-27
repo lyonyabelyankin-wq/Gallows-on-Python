@@ -1,6 +1,9 @@
 from tkinter import N
 def menu_enter():
-    print(_menu_options[_menu_current_index])
+    global new_word
+    
+    if _menu_current_index == 1:
+        new_word = True
     if _menu_current_index == 4:
         window.destroy()
     change()
@@ -27,8 +30,9 @@ def change():
     global mode
     mode = not mode
     _update()
-def create(w, window_width, window_height, canv, titl=''):
-    global _menu_options_id, canvas, _bg, window, t
+def create(w, window_width, window_height, canv, titl='', options=['Возврат в игру']):
+    global _menu_options, _menu_options_id, canvas, _bg, window, t
+    _menu_options = options
     window = w
     canvas = canv
     t = titl
@@ -69,11 +73,7 @@ def _update():
 
 mode = False
 
-_menu_options = ['Продолжить игру',
-                'Заново',
-                'Сохранить',
-                'Загрузить',
-                'Выход']
+_menu_options = None
 _menu_current_index = 0
 _menu_options_id = []
 KEY_UP = 38
@@ -84,3 +84,4 @@ window = None
 canvas = None
 _bg = None
 t = None
+new_word = False
