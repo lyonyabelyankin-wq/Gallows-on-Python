@@ -1,0 +1,12 @@
+human
+computer
+table
+chair
+desktop
+keyboard
+mouse
+lamp
+pen
+printer
+paper
+book
